@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Prompts Professionnels</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Générateur de Prompts Professionnels</h1>
+            <p class="subtitle">Créez des prompts IA adaptés à votre métier</p>
+        </header>
+
+        <main>
+            <!-- Section d'entrée du métier -->
+            <section id="profession-section" class="section active">
+                <div class="card">
+                    <h2>Quel est votre métier ?</h2>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="profession-input"
+                            placeholder="Ex: Développeur web, Marketing Manager, Architecte..."
+                            autocomplete="off"
+                        >
+                        <button id="start-btn" class="btn btn-primary">
+                            Commencer
+                        </button>
+                    </div>
+                    <div class="suggestions">
+                        <p class="suggestions-label">Suggestions :</p>
+                        <div class="suggestion-chips">
+                            <span class="chip">Développeur</span>
+                            <span class="chip">Designer</span>
+                            <span class="chip">Manager</span>
+                            <span class="chip">Consultant</span>
+                            <span class="chip">Entrepreneur</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section de génération des prompts -->
+            <section id="prompts-section" class="section">
+                <div class="profession-badge">
+                    <span id="selected-profession"></span>
+                    <button id="change-profession" class="btn-icon">↺</button>
+                </div>
+
+                <div class="prompts-grid" id="prompts-container">
+                    <!-- Les prompts seront générés dynamiquement ici -->
+                </div>
+
+                <div class="actions">
+                    <button id="regenerate-btn" class="btn btn-secondary">
+                        🔄 Générer de nouveaux prompts
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Généré avec ❤️ pour optimiser votre productivité</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
