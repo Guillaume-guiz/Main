@@ -258,18 +258,69 @@ input[type="text"]:focus {
     letter-spacing: 0.5px;
 }
 
+.prompt-framework {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    background: rgba(139, 92, 246, 0.2);
+    color: var(--secondary-color);
+    border-radius: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
 .prompt-title {
     font-size: 1.2rem;
     font-weight: 600;
-    margin-bottom: 1rem;
+    margin-bottom: 0.8rem;
     color: var(--text-primary);
+}
+
+.prompt-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.prompt-text-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.prompt-text-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.prompt-text-container::-webkit-scrollbar-track {
+    background: var(--surface);
+    border-radius: 4px;
+}
+
+.prompt-text-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.prompt-text-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
 }
 
 .prompt-text {
     color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 1rem;
-    font-size: 0.95rem;
+    line-height: 1.8;
+    font-size: 0.85rem;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
 }
 
 .prompt-actions {
