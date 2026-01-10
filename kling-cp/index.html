@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Prompt Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Professional Prompt Generator</h1>
+            <p class="subtitle">Create AI prompts tailored to your profession</p>
+        </header>
+
+        <main>
+            <!-- Profession input section -->
+            <section id="profession-section" class="section active">
+                <div class="card">
+                    <h2>What is your profession?</h2>
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="profession-input"
+                            placeholder="Ex: Web Developer, Marketing Manager, Architect..."
+                            autocomplete="off"
+                        >
+                        <button id="start-btn" class="btn btn-primary">
+                            START
+                        </button>
+                    </div>
+                    <div class="suggestions">
+                        <p class="suggestions-label">Suggestions:</p>
+                        <div class="suggestion-chips">
+                            <span class="chip">Developer</span>
+                            <span class="chip">Designer</span>
+                            <span class="chip">Manager</span>
+                            <span class="chip">Consultant</span>
+                            <span class="chip">Entrepreneur</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prompts generation section -->
+            <section id="prompts-section" class="section">
+                <div class="profession-badge">
+                    <span id="selected-profession"></span>
+                    <button id="change-profession" class="btn-icon">↺</button>
+                </div>
+
+                <div class="prompts-grid" id="prompts-container">
+                    <!-- Prompts will be generated dynamically here -->
+                </div>
+
+                <div class="actions">
+                    <button id="regenerate-btn" class="btn btn-secondary">
+                        🔄 Generate new prompts
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built to optimize your productivity</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
