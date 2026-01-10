@@ -1,15 +1,15 @@
-// Système de génération de prompts professionnels
+// Professional prompt generation system
 class PromptGenerator {
     constructor() {
         this.profession = '';
         this.promptCategories = [
-            'Analyse',
-            'Création',
-            'Stratégie',
-            'Optimisation',
-            'Résolution',
+            'Analysis',
+            'Creation',
+            'Strategy',
+            'Optimization',
+            'Resolution',
             'Innovation',
-            'Formation',
+            'Training',
             'Communication'
         ];
         this.init();
@@ -26,13 +26,13 @@ class PromptGenerator {
         const changeProfessionBtn = document.getElementById('change-profession');
         const regenerateBtn = document.getElementById('regenerate-btn');
 
-        // Démarrage de la génération
+        // Start generation
         startBtn.addEventListener('click', () => this.startGeneration());
         professionInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.startGeneration();
         });
 
-        // Suggestions de métiers
+        // Profession suggestions
         chips.forEach(chip => {
             chip.addEventListener('click', () => {
                 professionInput.value = chip.textContent;
@@ -40,10 +40,10 @@ class PromptGenerator {
             });
         });
 
-        // Changement de métier
+        // Change profession
         changeProfessionBtn.addEventListener('click', () => this.resetProfession());
 
-        // Régénération des prompts
+        // Regenerate prompts
         regenerateBtn.addEventListener('click', () => this.generatePrompts());
     }
 
@@ -82,7 +82,7 @@ class PromptGenerator {
         const container = document.getElementById('prompts-container');
         container.innerHTML = '';
 
-        // Générer 6 prompts variés
+        // Generate 6 varied prompts
         const numberOfPrompts = 6;
         const prompts = [];
 
@@ -100,45 +100,45 @@ class PromptGenerator {
 
     createPrompt(category) {
         const templates = {
-            'Analyse': [
-                `En tant qu'expert en ${this.profession}, analyse en détail [SUJET/SITUATION]. Fournis une évaluation structurée incluant : les points forts, les points faibles, les opportunités et les risques. Propose des recommandations actionnables basées sur les meilleures pratiques du secteur.`,
-                `Réalise une analyse approfondie de [DONNÉES/PROBLÉMATIQUE] du point de vue d'un ${this.profession}. Identifie les tendances clés, les patterns importants et les insights critiques. Présente tes conclusions sous forme de rapport structuré avec des recommandations prioritisées.`,
-                `En tant que ${this.profession} expérimenté, examine [CONTEXTE/PROJET] et effectue un diagnostic complet. Évalue la situation actuelle, identifie les gaps et propose un plan d'action détaillé avec des KPIs mesurables.`
+            'Analysis': [
+                `As an expert in ${this.profession}, analyze in detail [TOPIC/SITUATION]. Provide a structured assessment including: strengths, weaknesses, opportunities, and risks. Propose actionable recommendations based on industry best practices.`,
+                `Conduct an in-depth analysis of [DATA/ISSUE] from the perspective of a ${this.profession}. Identify key trends, important patterns, and critical insights. Present your findings as a structured report with prioritized recommendations.`,
+                `As an experienced ${this.profession}, examine [CONTEXT/PROJECT] and perform a complete diagnosis. Assess the current situation, identify gaps, and propose a detailed action plan with measurable KPIs.`
             ],
-            'Création': [
-                `En tant que ${this.profession} créatif, conçois [LIVRABLE/SOLUTION] pour [OBJECTIF/CLIENT]. Le résultat doit être innovant, pratique et aligné avec les meilleures pratiques actuelles. Détaille ton approche créative et justifie tes choix.`,
-                `Développe un concept original de [PRODUIT/SERVICE/CONTENU] en adoptant la perspective d'un ${this.profession}. Inclus : le concept principal, les caractéristiques clés, la proposition de valeur unique et un plan de mise en œuvre étape par étape.`,
-                `Crée un [FRAMEWORK/MÉTHODE/SYSTÈME] complet pour [BESOIN SPÉCIFIQUE] dans le domaine du ${this.profession}. Assure-toi qu'il soit reproductible, scalable et facile à implémenter.`
+            'Creation': [
+                `As a creative ${this.profession}, design [DELIVERABLE/SOLUTION] for [OBJECTIVE/CLIENT]. The result must be innovative, practical, and aligned with current best practices. Detail your creative approach and justify your choices.`,
+                `Develop an original concept for [PRODUCT/SERVICE/CONTENT] from a ${this.profession} perspective. Include: the main concept, key features, unique value proposition, and a step-by-step implementation plan.`,
+                `Create a complete [FRAMEWORK/METHOD/SYSTEM] for [SPECIFIC NEED] in the field of ${this.profession}. Ensure it is reproducible, scalable, and easy to implement.`
             ],
-            'Stratégie': [
-                `En tant que ${this.profession} stratégique, élabore un plan stratégique pour [OBJECTIF]. Inclus : l'analyse du contexte, les objectifs SMART, les stratégies clés, les tactiques spécifiques, le timeline et les indicateurs de succès.`,
-                `Développe une roadmap stratégique pour [PROJET/INITIATIVE] du point de vue d'un ${this.profession}. Identifie les phases clés, les jalons critiques, les ressources nécessaires et les risques potentiels avec leurs stratégies d'atténuation.`,
-                `Conçois une stratégie complète pour [DÉFI/OPPORTUNITÉ] en tant qu'expert ${this.profession}. Fournis une vision claire, des objectifs mesurables, des initiatives prioritaires et un plan d'exécution détaillé.`
+            'Strategy': [
+                `As a strategic ${this.profession}, develop a strategic plan for [OBJECTIVE]. Include: context analysis, SMART objectives, key strategies, specific tactics, timeline, and success indicators.`,
+                `Develop a strategic roadmap for [PROJECT/INITIATIVE] from a ${this.profession} perspective. Identify key phases, critical milestones, necessary resources, and potential risks with their mitigation strategies.`,
+                `Design a comprehensive strategy for [CHALLENGE/OPPORTUNITY] as an expert ${this.profession}. Provide a clear vision, measurable objectives, priority initiatives, and a detailed execution plan.`
             ],
-            'Optimisation': [
-                `En tant que ${this.profession}, optimise [PROCESSUS/SYSTÈME] pour maximiser [MÉTRIQUE/RÉSULTAT]. Analyse l'état actuel, identifie les inefficacités, propose des améliorations concrètes et estime l'impact potentiel.`,
-                `Réalise un audit d'optimisation de [ACTIVITÉ/RESSOURCE] avec l'expertise d'un ${this.profession}. Identifie les quick wins, les optimisations à moyen terme et les transformations stratégiques. Priorise les recommandations selon leur ROI.`,
-                `Améliore les performances de [DOMAINE SPÉCIFIQUE] en appliquant les meilleures pratiques du ${this.profession}. Fournis un plan d'optimisation avec des actions concrètes, des métriques de suivi et des benchmarks sectoriels.`
+            'Optimization': [
+                `As a ${this.profession}, optimize [PROCESS/SYSTEM] to maximize [METRIC/RESULT]. Analyze the current state, identify inefficiencies, propose concrete improvements, and estimate the potential impact.`,
+                `Conduct an optimization audit of [ACTIVITY/RESOURCE] with the expertise of a ${this.profession}. Identify quick wins, medium-term optimizations, and strategic transformations. Prioritize recommendations based on their ROI.`,
+                `Improve the performance of [SPECIFIC DOMAIN] by applying ${this.profession} best practices. Provide an optimization plan with concrete actions, tracking metrics, and industry benchmarks.`
             ],
-            'Résolution': [
-                `En tant que ${this.profession} expert en résolution de problèmes, analyse [PROBLÈME] et propose des solutions viables. Utilise une approche structurée : définition du problème, analyse des causes racines, génération de solutions alternatives et sélection de la meilleure option.`,
-                `Résous [DÉFI/OBSTACLE] en adoptant la méthodologie d'un ${this.profession}. Décompose le problème, identifie les contraintes, explore plusieurs approches et recommande la solution la plus efficace avec un plan d'implémentation.`,
-                `Face à [SITUATION PROBLÉMATIQUE], applique ton expertise de ${this.profession} pour développer une solution complète. Inclus : diagnostic, options de résolution, analyse comparative, choix recommandé et plan de déploiement.`
+            'Resolution': [
+                `As a ${this.profession} expert in problem-solving, analyze [PROBLEM] and propose viable solutions. Use a structured approach: problem definition, root cause analysis, generation of alternative solutions, and selection of the best option.`,
+                `Solve [CHALLENGE/OBSTACLE] by adopting a ${this.profession} methodology. Break down the problem, identify constraints, explore multiple approaches, and recommend the most effective solution with an implementation plan.`,
+                `Facing [PROBLEMATIC SITUATION], apply your expertise as a ${this.profession} to develop a complete solution. Include: diagnosis, resolution options, comparative analysis, recommended choice, and deployment plan.`
             ],
             'Innovation': [
-                `En tant que ${this.profession} innovant, imagine comment [TECHNOLOGIE/TENDANCE] pourrait transformer [DOMAINE/SECTEUR]. Propose des cas d'usage concrets, évalue la faisabilité et dessine une vision du futur.`,
-                `Identifie 5 opportunités d'innovation dans [SECTEUR/DOMAINE] du point de vue d'un ${this.profession}. Pour chaque opportunité, décris : le concept, le potentiel disruptif, les bénéfices attendus et les prérequis de mise en œuvre.`,
-                `Conçois une solution innovante pour [BESOIN/PROBLÈME] en combinant ton expertise de ${this.profession} avec les technologies émergentes. Détaille l'innovation, sa différenciation, son impact potentiel et sa roadmap de développement.`
+                `As an innovative ${this.profession}, imagine how [TECHNOLOGY/TREND] could transform [FIELD/SECTOR]. Propose concrete use cases, evaluate feasibility, and paint a vision of the future.`,
+                `Identify 5 innovation opportunities in [SECTOR/FIELD] from a ${this.profession} perspective. For each opportunity, describe: the concept, disruptive potential, expected benefits, and implementation prerequisites.`,
+                `Design an innovative solution for [NEED/PROBLEM] by combining your expertise as a ${this.profession} with emerging technologies. Detail the innovation, its differentiation, potential impact, and development roadmap.`
             ],
-            'Formation': [
-                `En tant que ${this.profession} pédagogue, crée un programme de formation complet sur [SUJET]. Structure le contenu en modules progressifs, définis les objectifs d'apprentissage, propose des exercices pratiques et des critères d'évaluation.`,
-                `Développe un guide d'apprentissage pour maîtriser [COMPÉTENCE/OUTIL] destiné à [AUDIENCE CIBLE]. Adopte l'approche didactique d'un ${this.profession} : concepts fondamentaux, applications pratiques, erreurs courantes à éviter et exercices progressifs.`,
-                `Conçois un parcours de montée en compétence sur [THÉMATIQUE] avec la méthodologie d'un ${this.profession}. Inclus : prérequis, curriculum détaillé, ressources recommandées, projets pratiques et étapes de certification.`
+            'Training': [
+                `As a pedagogical ${this.profession}, create a comprehensive training program on [TOPIC]. Structure the content in progressive modules, define learning objectives, propose practical exercises, and evaluation criteria.`,
+                `Develop a learning guide to master [SKILL/TOOL] intended for [TARGET AUDIENCE]. Adopt the didactic approach of a ${this.profession}: fundamental concepts, practical applications, common mistakes to avoid, and progressive exercises.`,
+                `Design a skill development pathway on [THEME] with a ${this.profession} methodology. Include: prerequisites, detailed curriculum, recommended resources, practical projects, and certification steps.`
             ],
             'Communication': [
-                `En tant que ${this.profession}, rédige une communication professionnelle sur [SUJET] destinée à [AUDIENCE]. Le message doit être clair, persuasif et adapté au contexte. Inclus : message clé, arguments structurés et call-to-action.`,
-                `Prépare une présentation impactante sur [THÈME] du point de vue d'un ${this.profession}. Structure le contenu pour captiver l'audience : accroche, développement argumenté, visualisation des données et conclusion mémorable.`,
-                `Élabore une stratégie de communication pour [PROJET/INITIATIVE] en tant qu'expert ${this.profession}. Définis : les messages clés, les canaux appropriés, le timing, les formats de contenu et les métriques de succès.`
+                `As a ${this.profession}, write professional communication on [TOPIC] intended for [AUDIENCE]. The message must be clear, persuasive, and adapted to the context. Include: key message, structured arguments, and call-to-action.`,
+                `Prepare an impactful presentation on [THEME] from a ${this.profession} perspective. Structure the content to captivate the audience: hook, argued development, data visualization, and memorable conclusion.`,
+                `Develop a communication strategy for [PROJECT/INITIATIVE] as an expert ${this.profession}. Define: key messages, appropriate channels, timing, content formats, and success metrics.`
             ]
         };
 
@@ -154,53 +154,53 @@ class PromptGenerator {
 
     generateTitle(category) {
         const titles = {
-            'Analyse': [
-                'Analyse Approfondie',
-                'Diagnostic Expert',
-                'Évaluation Stratégique',
-                'Audit Complet'
+            'Analysis': [
+                'In-Depth Analysis',
+                'Expert Diagnosis',
+                'Strategic Assessment',
+                'Complete Audit'
             ],
-            'Création': [
-                'Conception Créative',
-                'Développement Innovation',
-                'Design de Solution',
-                'Création Sur-Mesure'
+            'Creation': [
+                'Creative Design',
+                'Innovation Development',
+                'Solution Design',
+                'Custom Creation'
             ],
-            'Stratégie': [
-                'Plan Stratégique',
-                'Roadmap Complète',
-                'Vision Stratégique',
-                'Planification Avancée'
+            'Strategy': [
+                'Strategic Plan',
+                'Complete Roadmap',
+                'Strategic Vision',
+                'Advanced Planning'
             ],
-            'Optimisation': [
-                'Amélioration Continue',
-                'Optimisation Performance',
-                'Maximisation ROI',
-                'Efficacité Accrue'
+            'Optimization': [
+                'Continuous Improvement',
+                'Performance Optimization',
+                'ROI Maximization',
+                'Enhanced Efficiency'
             ],
-            'Résolution': [
-                'Solution Problème',
-                'Résolution Défi',
-                'Déblocage Situation',
-                'Approche Corrective'
+            'Resolution': [
+                'Problem Solution',
+                'Challenge Resolution',
+                'Situation Breakthrough',
+                'Corrective Approach'
             ],
             'Innovation': [
-                'Exploration Innovation',
-                'Transformation Digitale',
-                'Disruption Créative',
+                'Innovation Exploration',
+                'Digital Transformation',
+                'Creative Disruption',
                 'Future Vision'
             ],
-            'Formation': [
-                'Programme Formation',
-                'Parcours Apprentissage',
-                'Guide Compétences',
-                'Formation Expert'
+            'Training': [
+                'Training Program',
+                'Learning Path',
+                'Skills Guide',
+                'Expert Training'
             ],
             'Communication': [
-                'Communication Efficace',
-                'Message Impactant',
-                'Présentation Pro',
-                'Stratégie Influence'
+                'Effective Communication',
+                'Impactful Message',
+                'Professional Presentation',
+                'Influence Strategy'
             ]
         };
 
@@ -221,12 +221,12 @@ class PromptGenerator {
             <p class="prompt-text">${prompt.text}</p>
             <div class="prompt-actions">
                 <button class="btn-copy" data-prompt="${this.escapeHtml(prompt.text)}">
-                    📋 Copier le prompt
+                    📋 Copy prompt
                 </button>
             </div>
         `;
 
-        // Ajouter l'événement de copie
+        // Add copy event listener
         const copyBtn = card.querySelector('.btn-copy');
         copyBtn.addEventListener('click', () => this.copyPrompt(copyBtn));
 
@@ -240,7 +240,7 @@ class PromptGenerator {
             await navigator.clipboard.writeText(promptText);
 
             const originalText = button.textContent;
-            button.textContent = '✓ Copié !';
+            button.textContent = '✓ Copied!';
             button.classList.add('copied');
 
             setTimeout(() => {
@@ -248,10 +248,10 @@ class PromptGenerator {
                 button.classList.remove('copied');
             }, 2000);
         } catch (err) {
-            console.error('Erreur lors de la copie:', err);
-            button.textContent = '❌ Erreur';
+            console.error('Copy error:', err);
+            button.textContent = '❌ Error';
             setTimeout(() => {
-                button.textContent = '📋 Copier le prompt';
+                button.textContent = '📋 Copy prompt';
             }, 2000);
         }
     }
@@ -263,7 +263,7 @@ class PromptGenerator {
     }
 }
 
-// Initialisation de l'application
+// Application initialization
 document.addEventListener('DOMContentLoaded', () => {
     new PromptGenerator();
 });
