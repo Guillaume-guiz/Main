@@ -5,25 +5,34 @@
 }
 
 :root {
-    --primary-color: #6366f1;
-    --primary-dark: #4f46e5;
-    --secondary-color: #8b5cf6;
+    --primary-color: #1ab394;
+    --primary-dark: #148f7a;
+    --secondary-color: #23c6a4;
     --success-color: #10b981;
-    --background: #0f172a;
-    --surface: #1e293b;
-    --surface-light: #334155;
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --border-color: #475569;
+    --background: #0a4f4f;
+    --background-dark: #073838;
+    --surface: rgba(26, 179, 148, 0.1);
+    --surface-light: rgba(26, 179, 148, 0.15);
+    --text-primary: #ffffff;
+    --text-secondary: #b8d4d4;
+    --border-color: rgba(26, 179, 148, 0.3);
+    --grid-color: rgba(26, 179, 148, 0.15);
     --shadow: rgba(0, 0, 0, 0.3);
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, var(--background) 0%, #1e1b4b 100%);
+    background: var(--background);
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+        radial-gradient(ellipse at center, var(--background) 0%, var(--background-dark) 100%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+    background-position: -1px -1px, -1px -1px, center center;
     color: var(--text-primary);
     min-height: 100vh;
     line-height: 1.6;
+    position: relative;
 }
 
 .container {
@@ -39,17 +48,18 @@ header {
 }
 
 header h1 {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text-primary);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: none;
 }
 
 .subtitle {
     color: var(--text-secondary);
     font-size: 1.1rem;
+    font-weight: 300;
 }
 
 .section {
@@ -74,16 +84,19 @@ header h1 {
 
 .card {
     background: var(--surface);
-    border-radius: 16px;
+    border-radius: 12px;
     padding: 3rem;
     box-shadow: 0 10px 40px var(--shadow);
     border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
 }
 
 .card h2 {
     font-size: 1.8rem;
     margin-bottom: 2rem;
     text-align: center;
+    font-weight: 300;
+    color: var(--text-primary);
 }
 
 .input-group {
@@ -96,9 +109,9 @@ input[type="text"] {
     flex: 1;
     padding: 1rem 1.5rem;
     font-size: 1rem;
-    background: var(--surface-light);
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     color: var(--text-primary);
     transition: all 0.3s ease;
 }
@@ -106,38 +119,52 @@ input[type="text"] {
 input[type="text"]:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 3px rgba(26, 179, 148, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+input[type="text"]::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
 }
 
 .btn {
     padding: 1rem 2rem;
     font-size: 1rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 12px;
+    font-weight: 400;
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
     white-space: nowrap;
+    background: transparent;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--text-primary);
 }
 
 .btn-primary:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+    box-shadow: 0 5px 20px rgba(26, 179, 148, 0.3);
 }
 
 .btn-secondary {
-    background: var(--surface-light);
+    background: transparent;
     color: var(--text-primary);
-    border: 2px solid var(--border-color);
+    border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-    background: var(--border-color);
+    background: var(--surface-light);
+    border-color: var(--primary-color);
 }
 
 .suggestions {
@@ -158,7 +185,7 @@ input[type="text"]:focus {
 
 .chip {
     padding: 0.6rem 1.2rem;
-    background: var(--surface-light);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
     border-radius: 20px;
     font-size: 0.9rem;
@@ -170,6 +197,7 @@ input[type="text"]:focus {
     background: var(--primary-color);
     border-color: var(--primary-color);
     transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(26, 179, 148, 0.2);
 }
 
 .profession-badge {
@@ -179,20 +207,20 @@ input[type="text"]:focus {
     gap: 1rem;
     margin-bottom: 2rem;
     padding: 1rem 2rem;
-    background: var(--surface);
+    background: rgba(26, 179, 148, 0.1);
     border-radius: 12px;
     border: 1px solid var(--border-color);
 }
 
 .profession-badge span {
     font-size: 1.2rem;
-    font-weight: 600;
+    font-weight: 400;
     color: var(--primary-color);
 }
 
 .btn-icon {
-    background: var(--surface-light);
-    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
     color: var(--text-primary);
     width: 36px;
     height: 36px;
@@ -204,6 +232,7 @@ input[type="text"]:focus {
 
 .btn-icon:hover {
     background: var(--primary-color);
+    border-color: var(--primary-color);
     transform: rotate(180deg);
 }
 
@@ -215,13 +244,14 @@ input[type="text"]:focus {
 }
 
 .prompt-card {
-    background: var(--surface);
+    background: rgba(26, 179, 148, 0.05);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
+    border-radius: 12px;
     padding: 1.5rem;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(10px);
 }
 
 .prompt-card::before {
@@ -229,15 +259,16 @@ input[type="text"]:focus {
     position: absolute;
     top: 0;
     left: 0;
-    width: 4px;
+    width: 3px;
     height: 100%;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: var(--primary-color);
 }
 
 .prompt-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px var(--shadow);
+    box-shadow: 0 10px 30px rgba(26, 179, 148, 0.2);
     border-color: var(--primary-color);
+    background: rgba(26, 179, 148, 0.1);
 }
 
 .prompt-header {
@@ -250,10 +281,10 @@ input[type="text"]:focus {
 .prompt-category {
     font-size: 0.75rem;
     padding: 0.4rem 0.8rem;
-    background: rgba(99, 102, 241, 0.2);
+    background: rgba(26, 179, 148, 0.2);
     color: var(--primary-color);
     border-radius: 20px;
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -280,7 +311,7 @@ input[type="text"]:focus {
 .btn-copy {
     flex: 1;
     padding: 0.7rem;
-    background: var(--surface-light);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     border-radius: 8px;
@@ -292,6 +323,7 @@ input[type="text"]:focus {
 .btn-copy:hover {
     background: var(--primary-color);
     border-color: var(--primary-color);
+    box-shadow: 0 3px 10px rgba(26, 179, 148, 0.2);
 }
 
 .btn-copy.copied {
