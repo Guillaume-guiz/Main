@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coaching Assessment — Bilan Initial</title>
+    <link rel="stylesheet" href="coaching.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-link">← Prompt Generator</a>
+            </nav>
+            <h1>Coaching Assessment</h1>
+            <p class="subtitle">Cartographie des compétences — Première session</p>
+        </header>
+
+        <main>
+            <!-- Section 1: Infos coaché -->
+            <section id="coachee-section" class="section active">
+                <div class="card">
+                    <h2>Informations du coaché</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="coachee-name">Nom / Prénom</label>
+                            <input type="text" id="coachee-name" placeholder="Ex: Marie Dupont">
+                        </div>
+                        <div class="form-group">
+                            <label for="coachee-role">Rôle actuel</label>
+                            <input type="text" id="coachee-role" placeholder="Ex: Product Manager, Product Owner...">
+                        </div>
+                        <div class="form-group">
+                            <label for="coachee-experience">Années d'expérience produit</label>
+                            <select id="coachee-experience">
+                                <option value="">Sélectionner</option>
+                                <option value="0-1">0 — 1 an</option>
+                                <option value="1-3">1 — 3 ans</option>
+                                <option value="3-5">3 — 5 ans</option>
+                                <option value="5-8">5 — 8 ans</option>
+                                <option value="8+">8+ ans</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachee-company">Entreprise / Contexte</label>
+                            <input type="text" id="coachee-company" placeholder="Ex: Startup SaaS B2B, Scale-up...">
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="coachee-goal">Objectif principal du coaching</label>
+                        <textarea id="coachee-goal" rows="3" placeholder="Ex: Monter en compétence sur le discovery, structurer ma roadmap..."></textarea>
+                    </div>
+                    <div class="actions">
+                        <button id="start-assessment-btn" class="btn btn-primary">COMMENCER L'ÉVALUATION</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Évaluation des compétences -->
+            <section id="assessment-section" class="section">
+                <div class="coachee-badge">
+                    <span id="badge-name"></span>
+                    <span class="badge-separator">·</span>
+                    <span id="badge-role"></span>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                    <span class="progress-text" id="progress-text">0 / 0</span>
+                </div>
+
+                <div id="categories-container"></div>
+
+                <div class="actions">
+                    <button id="generate-report-btn" class="btn btn-primary">GÉNÉRER LE BILAN</button>
+                </div>
+            </section>
+
+            <!-- Section 3: Bilan / Résultats -->
+            <section id="results-section" class="section">
+                <div class="coachee-badge">
+                    <span id="result-badge-name"></span>
+                    <span class="badge-separator">·</span>
+                    <span id="result-badge-role"></span>
+                    <button id="back-to-assessment" class="btn-icon" title="Modifier l'évaluation">↺</button>
+                </div>
+
+                <div class="results-layout">
+                    <div class="radar-container">
+                        <h3>Cartographie des compétences</h3>
+                        <canvas id="radar-chart" width="500" height="500"></canvas>
+                    </div>
+
+                    <div class="scores-container">
+                        <h3>Scores par domaine</h3>
+                        <div id="scores-list"></div>
+                    </div>
+                </div>
+
+                <div class="summary-container">
+                    <div class="summary-card strengths">
+                        <h3>Points forts</h3>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                    <div class="summary-card improvements">
+                        <h3>Axes de progression</h3>
+                        <ul id="improvements-list"></ul>
+                    </div>
+                </div>
+
+                <div class="plan-container">
+                    <h3>Recommandations pour le plan de développement</h3>
+                    <div id="recommendations-list"></div>
+                </div>
+
+                <div class="actions export-actions">
+                    <button id="copy-report-btn" class="btn btn-secondary">📋 Copier le bilan</button>
+                    <button id="new-assessment-btn" class="btn btn-secondary">Nouvelle évaluation</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Outil de coaching — Cartographie des compétences produit</p>
+        </footer>
+    </div>
+
+    <script src="coaching.js"></script>
+</body>
+</html>
